@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), Inter, sans-serif;
+
+  --color-ink: #1b1830;
+  --color-muted: #5e5873;
+  --color-subtle: #6b6680;
+  --color-brand: #ff6b1a;
+  --color-brand-dark: #d9520a;
+  --color-line: #e6e3ee;
+  --color-soft: #f2f0f7;
+  --color-paper: #f7f7f7;
+  --color-sun: #ffc93c;
+  --color-error: #c4320a;
+
+  --color-tint-peach: #ffe1cf;
+  --color-tint-lilac: #e4e6ff;
+  --color-tint-pink: #ffe1ec;
+
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* The mockups use the browser default line-height */
+    line-height: normal;
+  }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+  /* Offset in-page anchors below the sticky mobile header */
+  [id] {
+    scroll-margin-top: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* --- Blob illustration motion (verbatim from the design mockups) --- */
+@keyframes wgBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes wgTw {
+  0%, 100% { opacity: 0.35; transform: scale(0.75); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+.wg-bob { animation: wgBob 4.5s ease-in-out infinite; }
+.wg-b2 { animation-delay: -0.9s; }
+.wg-b3 { animation-delay: -1.8s; }
+.wg-b4 { animation-delay: -2.7s; }
+.wg-b5 { animation-delay: -3.6s; }
+.wg-tw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wgTw 3.2s ease-in-out infinite;
+}
+.wg-t2 { animation-delay: -0.8s; }
+.wg-t3 { animation-delay: -1.6s; }
+.wg-t4 { animation-delay: -2.4s; }
+@media (prefers-reduced-motion: reduce) {
+  .wg-bob,
+  .wg-tw {
+    animation: none;
+  }
+}
