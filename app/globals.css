@@ -23,6 +23,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /*
+     * Keep scroll targets clear of the header. Next.js scrolls a new page's content
+     * to the top edge on navigation; without this the sticky mobile header covers the
+     * hero title (and on desktop the header itself scrolls out of view).
+     * --header-h is measured live by the Header; the fallbacks match its usual height.
+     */
+    scroll-padding-top: var(--header-h, 66px);
     /* The mockups use the browser default line-height */
     line-height: normal;
   }
@@ -45,9 +52,11 @@
     outline: 3px solid var(--color-brand);
     outline-offset: 2px;
   }
-  /* Offset in-page anchors below the sticky mobile header */
-  [id] {
-    scroll-margin-top: 80px;
+}
+
+@media (min-width: 64rem) {
+  html {
+    scroll-padding-top: var(--header-h, 87px);
   }
 }
 

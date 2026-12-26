@@ -29,7 +29,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   return (
-    <html lang={lang} className={inter.variable}>
+    <html lang={lang} className={inter.variable} data-scroll-behavior="smooth">
       <body className="flex min-h-screen flex-col bg-white font-sans text-ink antialiased">
         <Header lang={lang} />
         <main className="flex-1">{children}</main>

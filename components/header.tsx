@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -31,6 +31,20 @@ export function Header({ lang }: { lang: Lang }) {
 
   // Close on navigation, and on Esc (same behaviour as the old mobile menu, plus keyboard).
   useEffect(() => setOpen(false), [pathname]);
+
+  // Publish the header's height for scroll-padding-top (see globals.css).
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const root = document.documentElement;
+    // Only the bar itself counts, not the open mobile menu panel below it.
+    const update = () => root.style.setProperty("--header-h", `${Math.round(el.getBoundingClientRect().height)}px`);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -41,7 +55,7 @@ export function Header({ lang }: { lang: Lang }) {
   const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-white lg:static">
+    <header ref={headerRef} className="sticky top-0 z-50 bg-white lg:static">
       <div className="mx-auto flex max-w-[1248px] items-center justify-between gap-4 px-6 py-3.5 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:py-[22px]">
         <Brand href={localePath(lang)} />
 
