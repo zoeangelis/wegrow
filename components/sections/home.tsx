@@ -44,8 +44,8 @@ export function PromiseSection({ lang }: { lang: Lang }) {
           alt={t.home.thumbAlt}
           url={videoUrls.trailer[lang]}
           title={t.home.trailer}
-          caption={t.home.trailerCaption}
-          playLabel={t.video.play}
+          play={t.home.play}
+          playAria={t.home.playAria}
           closeLabel={t.video.close}
         />
       </div>

@@ -2,7 +2,8 @@
 
 import { useRef, useState, useTransition, type FocusEvent, type FormEvent, type ReactNode } from "react";
 import { submitContact } from "@/app/actions/contact";
-import { content, interestOptions, type Lang } from "../content";
+import Link from "next/link";
+import { content, interestOptions, localePath, type Lang } from "../content";
 import { contactFields, validateContact, validateField, type ContactErrors, type ContactField } from "@/lib/validate-contact";
 import { cn } from "@/lib/utils";
 import { ChevronDown } from "lucide-react";
@@ -141,6 +142,16 @@ export function TeamForm({ lang }: { lang: Lang }) {
             </label>
           </div>
           <input type="hidden" name="lang" value={lang} />
+
+          {/* GDPR: a short notice right at the form, linking to the full privacy policy. */}
+          <p className="m-0 text-sm leading-relaxed text-muted">
+            {t.privacy.before}
+            {/* New tab, so whatever is typed into the form is kept. */}
+            <Link href={localePath(lang, "/privacy")} target="_blank" rel="noopener" className="font-semibold text-ink underline underline-offset-2 hover:text-brand">
+              {t.privacy.link}
+            </Link>
+            {t.privacy.after}
+          </p>
 
           {serverError && (
             <p role="alert" className="m-0 text-sm font-medium text-error">

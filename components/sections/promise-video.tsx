@@ -10,44 +10,47 @@ export function PromiseVideo({
   alt,
   url,
   title,
-  caption,
-  playLabel,
+  play,
+  playAria,
   closeLabel,
 }: {
   src: string;
   alt: string;
   url: string;
   title: string;
-  caption: { title: string; text: string };
-  playLabel: string;
+  /** Visible button text, e.g. "Welcome to WeGrow · 2:18". */
+  play: string;
+  /** Spoken label, with the duration written out for screen readers. */
+  playAria: string;
   closeLabel: string;
 }) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   return (
-    <figure className="m-0 flex w-full max-w-[800px] flex-col gap-4">
-      <div className="relative aspect-video overflow-hidden rounded-3xl">
+    <div className="w-full max-w-[800px]">
+      {/* The whole thumbnail plays when clicked. */}
+      <button
+        type="button"
+        aria-label={playAria}
+        onClick={() => setOpen(true)}
+        className="group relative block aspect-video w-full overflow-hidden rounded-3xl border-none bg-transparent p-0"
+      >
         <Image
           src={src}
           alt={alt}
           fill
           sizes="(max-width: 848px) 100vw, 800px"
-          className="object-cover object-[62%_30%]"
+          className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
         />
-        <button
-          type="button"
-          aria-label={playLabel}
-          onClick={() => setOpen(true)}
-          className="absolute left-1/2 top-1/2 flex size-[68px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-none bg-brand transition-transform hover:scale-105"
-        >
-          <PlayIcon size={30} />
-        </button>
-      </div>
-      <figcaption className="flex flex-col gap-0.5 text-center">
-        <span className="text-[15px] font-bold text-ink">{caption.title}</span>
-        <span className="text-[15px] text-muted">{caption.text}</span>
-      </figcaption>
+        {/* Centred, about 70% down: on the sweater, clear of the face and above the hands. */}
+        <span className="absolute left-1/2 top-[70%] flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand py-1 pl-1 pr-3 text-xs font-bold text-white shadow-lg sm:gap-2.5 sm:py-2 sm:pl-2 sm:pr-5 sm:text-base">
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-black/15 sm:size-10">
+            <PlayIcon size={14} />
+          </span>
+          {play}
+        </span>
+      </button>
       <VideoModal url={open ? url : null} title={title} closeLabel={closeLabel} onClose={close} />
-    </figure>
+    </div>
   );
 }
